@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Избранное</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body class="bg bg-dark">
+<header class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom">
+    <div class="col-md-3 mb-2 mb-md-0"><a href="/" class="d-inline-flex link-body-emphasis text-decoration-none">
+        <svg class="bi" width="40" height="32" role="img" aria-label="Bootstrap">
+            <use xlink:href="#bootstrap"></use>
+        </svg>
+        <h1 style="color: white">FM24 NEWS</h1>
+    </a></div>
+    <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
+        <li><a href="/" class="nav-link px-2 link-light">Главная</a></li>
+    </ul>
+    <form action="/search" class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search" method="post">
+            {% csrf_token %}
+            <input
+                type="search"
+                name="search-video"
+                class="form-control form-control-dark text-bg-white"
+                placeholder="Search..."
+                aria-label="Search"></form>
+    {% if user.is_authenticated %}
+        <div class="col-md-3 text-end">
+            <a href="/logout" class="btn btn-danger me-2" role="button">Выйти</a>
+        </div>
+        {% else %}
+        <div class="col-md-3 text-end">
+            <a href="/register" class="btn btn-light me-2" role="button">Регистрация</a>
+            <a href="/accounts/login" class="btn btn-success" role="button">Войти</a>
+           {% endif %}
+        </div>
+</header>
+{% if user_best %}
+<div class="video video-right">
+    {% for v in user_best %}
+        <video width="400" controls>
+            <source src="{{ v.user_video.news_video.url }}">
+        </video>
+
+        <a href="/del-video-from-best/{{ v.user_video.id }}" class="btn btn-danger">
+            Удалить
+        </a>
+    {% endfor %}
+</div>
+{% else %}
+    <h1 class="text-light text-center">Видео не найдено!</h1>
+{% endif %}
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
