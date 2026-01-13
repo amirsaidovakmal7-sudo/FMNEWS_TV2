@@ -71,9 +71,25 @@ def logout_page(request):
     return redirect('/')
 
 
-def add_video(request):
+def add_video(request, pk):
     if request.method == 'POST':
-        video = request.POST['video']
-        AddVideo.objects.create(user=request.user.id, user_add_video=video).save()
+        video = Video.objects.get(id=pk)
+        AddVideo.objects.create(user_id=request.user, user_video=video)
         return redirect('/')
-    return redirect(f'/video/{request.user.id}/')
+    return redirect(f'/videos/{pk}')
+
+
+def del_form_best(request, pk):
+    AddVideo.objects.filter(user_video=pk, user_id=request.user).delete()
+    return redirect('/best')
+
+
+def show_best(request):
+    user_best = AddVideo.objects.filter(user_id=request.user)
+    context = {'user_best': user_best}
+    return render(request, 'best.html', context)
+
+
+
+
+

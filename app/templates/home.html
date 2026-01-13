@@ -17,6 +17,7 @@
         </a></div>
         <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
             <li><a href="/" class="nav-link px-2 link-secondary">Главная</a></li>
+            <li><a href="/best" class="nav-link px-2 link-light">Избранное</a></li>
         </ul>
         <form action="/search" class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search" method="post">
             {% csrf_token %}
@@ -63,12 +64,10 @@
 <span class="fs-2 text-body-emphasis-light fs-2-light" style="color: white">Видео новости</span>
 {% for v in videos %}
 <div class="card" style="width: 18rem;">
-    <div class="card-body">
         <h5 class="card-title">{{ v.news_video_name }}</h5>
         <p class="card-text">{{ v.news_video_description|slice:60 }}...</p>
         <a href="/video/{{ v.id }}" class="icon-link">Переход на видео -></a>
         {% endfor %}
-    </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
